@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title description">
+  <title id="title">Maison Lumière monogram</title>
+  <desc id="description">Monograma ML en un círculo azul marino con detalle ámbar.</desc>
+  <rect width="256" height="256" rx="32" fill="#fafaf9"/>
+  <circle cx="128" cy="128" r="112" fill="#0f172a"/>
+  <path d="M128 72V184M128 184L80 100M128 184L176 100" fill="none" stroke="#fafaf9" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M80 100V56M176 100V56M80 56H176" fill="none" stroke="#d97706" stroke-width="6"/>
+  <circle cx="128" cy="128" r="112" fill="none" stroke="#d97706" stroke-width="4"/>
+</svg>
