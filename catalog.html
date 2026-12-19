@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo — Maison Lumière</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandDark: '#0f172a',
+            brandAccent: '#d97706',
+            brandBg: '#fafaf9'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-brandBg text-slate-700 font-sans antialiased">
+
+  <!-- =========================================================
+       NAVBAR (Componente congelado - copiar en las 5 vistas)
+       ========================================================= -->
+  <header class="bg-brandBg border-b border-stone-200 sticky top-0 z-10">
+    <nav aria-label="Navigation principale" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="index.html" aria-label="Maison Lumière — Accueil" class="flex items-center gap-2 shrink-0">
+        <img src="Assets/maison-lumiere-logo.svg" alt="Maison Lumière" class="h-9 w-auto">
+        <span class="sr-only">Maison Lumière</span>
+      </a>
+
+      <!-- Enlaces principales -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
+        <a href="index.html" class="hover:text-slate-900 transition">Inicio</a>
+        <a href="catalog.html" class="hover:text-slate-900 transition" aria-current="page">Catálogo</a>
+        <a href="index.html#marca" class="hover:text-slate-900 transition">La Maison</a>
+      </div>
+
+      <!-- Barra de búsqueda (HTML nativo) -->
+      <form action="catalog.html" method="get" role="search" class="hidden sm:flex flex-1 max-w-xs items-center border border-stone-200 rounded-md bg-stone-50 px-3 py-1.5">
+        <label for="search-input" class="sr-only">Buscar prendas</label>
+        <input
+          id="search-input"
+          name="q"
+          type="search"
+          placeholder="Buscar prendas..."
+          class="w-full bg-transparent text-sm text-slate-700 placeholder-slate-400 focus:outline-none"
+        >
+        <button type="submit" class="text-xs font-bold text-slate-900 hover:text-brandAccent transition ml-2">
+          Buscar
+        </button>
+      </form>
+
+      <!-- Cuenta de usuario (<details> nativo sin JS) y Panier -->
+      <div class="flex items-center gap-3 shrink-0">
+        <details class="relative">
+          <summary class="list-none cursor-pointer border border-slate-900 text-slate-900 px-3 py-1.5 rounded-md text-sm font-medium hover:bg-stone-200 transition">
+            Cuenta
+          </summary>
+          <div class="absolute right-0 mt-2 w-48 bg-brandBg border border-stone-200 rounded-lg shadow-md p-3 text-sm space-y-2">
+            <p class="font-bold text-slate-900">Mi Cuenta</p>
+            <a href="cart.html" class="block text-slate-700 hover:text-brandAccent transition">Mis pedidos</a>
+            <a href="checkout.html" class="block text-slate-700 hover:text-brandAccent transition">Finalizar compra</a>
+          </div>
+        </details>
+
+        <a href="cart.html" class="bg-slate-900 text-white px-4 py-2 rounded-md hover:bg-slate-800 transition text-sm font-medium">
+          Panier (3)
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         FILTROS VISUALES (2 fieldset: categoría + talla)
+         ========================================================= -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16">
+      <div class="border-b border-stone-200 pb-6 mb-8">
+        <h1 class="text-3xl sm:text-4xl font-bold text-slate-900">Catálogo</h1>
+        <p class="text-sm text-slate-700 mt-2">Explora nuestra colección completa de prendas.</p>
+      </div>
+
+      <form class="flex flex-wrap gap-6 mb-10">
+        <!-- Filtro por categoría -->
+        <fieldset class="border border-stone-200 rounded-lg p-4 bg-stone-50">
+          <legend class="font-bold text-slate-900 text-sm px-1">Categoría</legend>
+          <div class="flex flex-wrap gap-4 mt-2">
+            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="categoria" value="toutes" checked class="accent-slate-900">
+              Toutes
+            </label>
+            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="categoria" value="vestes" class="accent-slate-900">
+              Vestes
+            </label>
+            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="categoria" value="robes" class="accent-slate-900">
+              Robes
+            </label>
+            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="categoria" value="chemises" class="accent-slate-900">
+              Chemises
+            </label>
+            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="categoria" value="pantalons" class="accent-slate-900">
+              Pantalons
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Filtro por talla -->
+        <fieldset class="border border-stone-200 rounded-lg p-4 bg-stone-50">
+          <legend class="font-bold text-slate-900 text-sm px-1">Talla</legend>
+          <div class="flex flex-wrap gap-4 mt-2">
+            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="talla" value="xs" class="accent-slate-900">
+              XS
+            </label>
+            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="talla" value="s" checked class="accent-slate-900">
+              S
+            </label>
+            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="talla" value="m" class="accent-slate-900">
+              M
+            </label>
+            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="talla" value="l" class="accent-slate-900">
+              L
+            </label>
+            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="talla" value="xl" class="accent-slate-900">
+              XL
+            </label>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- =========================================================
+         CUADRÍCULA DE 20 PRODUCTOS (4×5 en desktop)
+         ========================================================= -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14 lg:pb-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- 1 — Blazer Trocadéro -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=500&q=80" alt="Blazer Trocadéro" class="w-full h-full object-cover">
+            </div>
+            <p class="text-xs font-bold text-brandAccent uppercase">Nouvelle</p>
+            <h3 class="font-bold text-slate-900 text-sm">Blazer Trocadéro</h3>
+            <p class="text-sm text-slate-700">Ref. ML-301</p>
+            <p class="font-bold text-slate-900">€220</p>
+          </a>
+        </article>
+
+        <!-- 2 — Chaqueta Sorbonne -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=500&q=80" alt="Chaqueta Sorbonne" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">Chaqueta Sorbonne</h3>
+            <p class="text-sm text-slate-700">Ref. ML-302</p>
+            <p class="font-bold text-slate-900">€175</p>
+          </a>
+        </article>
+
+        <!-- 3 — Abrigo Invalides -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=500&q=80" alt="Abrigo Invalides" class="w-full h-full object-cover">
+            </div>
+            <p class="text-xs font-bold text-brandAccent uppercase">Best-seller</p>
+            <h3 class="font-bold text-slate-900 text-sm">Abrigo Invalides</h3>
+            <p class="text-sm text-slate-700">Ref. ML-303</p>
+            <p class="font-bold text-slate-900">€290</p>
+          </a>
+        </article>
+
+        <!-- 4 — Vestido Luxembourg -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=500&q=80" alt="Vestido Luxembourg" class="w-full h-full object-cover">
+            </div>
+            <p class="text-xs font-bold text-brandAccent uppercase">Nouvelle</p>
+            <h3 class="font-bold text-slate-900 text-sm">Vestido Luxembourg</h3>
+            <p class="text-sm text-slate-700">Ref. ML-304</p>
+            <p class="font-bold text-slate-900">€155</p>
+          </a>
+        </article>
+
+        <!-- 5 — Camisa Bastille -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=500&q=80" alt="Camisa Bastille" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">Camisa Bastille</h3>
+            <p class="text-sm text-slate-700">Ref. ML-305</p>
+            <p class="font-bold text-slate-900">€92</p>
+          </a>
+        </article>
+
+        <!-- 6 — Pantalón Tuileries -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=500&q=80" alt="Pantalón Tuileries" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">Pantalón Tuileries</h3>
+            <p class="text-sm text-slate-700">Ref. ML-306</p>
+            <p class="font-bold text-slate-900">€118</p>
+          </a>
+        </article>
+
+        <!-- 7 — Gabardina Montorgueil -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=500&q=80" alt="Gabardina Montorgueil" class="w-full h-full object-cover">
+            </div>
+            <p class="text-xs font-bold text-brandAccent uppercase">Best-seller</p>
+            <h3 class="font-bold text-slate-900 text-sm">Gabardina Montorgueil</h3>
+            <p class="text-sm text-slate-700">Ref. ML-307</p>
+            <p class="font-bold text-slate-900">€245</p>
+          </a>
+        </article>
+
+        <!-- 8 — Jersey Saint-Paul -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=500&q=80" alt="Jersey Saint-Paul" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">Jersey Saint-Paul</h3>
+            <p class="text-sm text-slate-700">Ref. ML-308</p>
+            <p class="font-bold text-slate-900">€98</p>
+          </a>
+        </article>
+
+        <!-- 9 — Blusa Odéon -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1554568218-0f1715e72254?auto=format&fit=crop&w=500&q=80" alt="Blusa Odéon" class="w-full h-full object-cover">
+            </div>
+            <p class="text-xs font-bold text-brandAccent uppercase">Nouvelle</p>
+            <h3 class="font-bold text-slate-900 text-sm">Blusa Odéon</h3>
+            <p class="text-sm text-slate-700">Ref. ML-309</p>
+            <p class="font-bold text-slate-900">€85</p>
+          </a>
+        </article>
+
+        <!-- 10 — Vestido Saint-Germain -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=500&q=80" alt="Vestido Saint-Germain" class="w-full h-full object-cover">
+            </div>
+            <p class="text-xs font-bold text-brandAccent uppercase">Best-seller</p>
+            <h3 class="font-bold text-slate-900 text-sm">Vestido Saint-Germain</h3>
+            <p class="text-sm text-slate-700">Ref. ML-310</p>
+            <p class="font-bold text-slate-900">€170</p>
+          </a>
+        </article>
+
+        <!-- 11 — Pantalón Madeleine -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=500&q=80" alt="Pantalón Madeleine" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">Pantalón Madeleine</h3>
+            <p class="text-sm text-slate-700">Ref. ML-311</p>
+            <p class="font-bold text-slate-900">€128</p>
+          </a>
+        </article>
+
+        <!-- 12 — Chaqueta Pigalle -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1548624149-f9b1859aa7d0?auto=format&fit=crop&w=500&q=80" alt="Chaqueta Pigalle" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">Chaqueta Pigalle</h3>
+            <p class="text-sm text-slate-700">Ref. ML-312</p>
+            <p class="font-bold text-slate-900">€185</p>
+          </a>
+        </article>
+
+        <!-- 13 — Camisa Rivoli -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=500&q=80" alt="Camisa Rivoli" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">Camisa Rivoli</h3>
+            <p class="text-sm text-slate-700">Ref. ML-313</p>
+            <p class="font-bold text-slate-900">€78</p>
+          </a>
+        </article>
+
+        <!-- 14 — Abrigo Dauphine -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=500&q=80" alt="Abrigo Dauphine" class="w-full h-full object-cover">
+            </div>
+            <p class="text-xs font-bold text-brandAccent uppercase">Best-seller</p>
+            <h3 class="font-bold text-slate-900 text-sm">Abrigo Dauphine</h3>
+            <p class="text-sm text-slate-700">Ref. ML-314</p>
+            <p class="font-bold text-slate-900">€310</p>
+          </a>
+        </article>
+
+        <!-- 15 — Jersey Montparnasse -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=500&q=80" alt="Jersey Montparnasse" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">Jersey Montparnasse</h3>
+            <p class="text-sm text-slate-700">Ref. ML-315</p>
+            <p class="font-bold text-slate-900">€105</p>
+          </a>
+        </article>
+
+        <!-- 16 — Chaqueta Beaubourg -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&w=500&q=80" alt="Chaqueta Beaubourg" class="w-full h-full object-cover">
+            </div>
+            <p class="text-xs font-bold text-brandAccent uppercase">Nouvelle</p>
+            <h3 class="font-bold text-slate-900 text-sm">Chaqueta Beaubourg</h3>
+            <p class="text-sm text-slate-700">Ref. ML-316</p>
+            <p class="font-bold text-slate-900">€165</p>
+          </a>
+        </article>
+
+        <!-- 17 — Pantalón Faubourg -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=500&q=80" alt="Pantalón Faubourg" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">Pantalón Faubourg</h3>
+            <p class="text-sm text-slate-700">Ref. ML-317</p>
+            <p class="font-bold text-slate-900">€132</p>
+          </a>
+        </article>
+
+        <!-- 18 — Vestido Opéra -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80" alt="Vestido Opéra" class="w-full h-full object-cover">
+            </div>
+            <p class="text-xs font-bold text-brandAccent uppercase">Best-seller</p>
+            <h3 class="font-bold text-slate-900 text-sm">Vestido Opéra</h3>
+            <p class="text-sm text-slate-700">Ref. ML-318</p>
+            <p class="font-bold text-slate-900">€180</p>
+          </a>
+        </article>
+
+        <!-- 19 — Camisa Voltaire -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=500&q=80" alt="Camisa Voltaire" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">Camisa Voltaire</h3>
+            <p class="text-sm text-slate-700">Ref. ML-319</p>
+            <p class="font-bold text-slate-900">€88</p>
+          </a>
+        </article>
+
+        <!-- 20 — Gabardina Mouffetard -->
+        <article class="rounded-lg shadow-sm hover:shadow-md transition p-4 bg-stone-50 border border-stone-200">
+          <a href="product.html" class="block space-y-3">
+            <div class="aspect-[3/4] rounded-md overflow-hidden bg-stone-200">
+              <img src="https://images.unsplash.com/photo-1596900778086-54f9b5adf878?auto=format&fit=crop&w=500&q=80" alt="Gabardina Mouffetard" class="w-full h-full object-cover">
+            </div>
+            <p class="text-xs font-bold text-brandAccent uppercase">Nouvelle</p>
+            <h3 class="font-bold text-slate-900 text-sm">Gabardina Mouffetard</h3>
+            <p class="text-sm text-slate-700">Ref. ML-320</p>
+            <p class="font-bold text-slate-900">€255</p>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER (Componente congelado)
+       ========================================================= -->
+  <footer class="border-t border-stone-200 bg-brandBg mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Marca -->
+        <div class="space-y-3">
+          <a href="index.html" aria-label="Maison Lumière — Accueil" class="inline-block">
+            <img src="Assets/maison-lumiere-logo.svg" alt="Maison Lumière" class="h-8 w-auto">
+          </a>
+          <p class="font-bold text-slate-900 text-sm">Maison Lumière · Paris</p>
+          <p class="text-sm text-slate-700">Elegancia contemporánea y tejidos nobles desde París.</p>
+        </div>
+
+        <!-- Categorías -->
+        <div class="space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Categorías</h3>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li><a href="catalog.html" class="hover:text-brandAccent transition">Calzado</a></li>
+            <li><a href="catalog.html" class="hover:text-brandAccent transition">Camisas</a></li>
+            <li><a href="catalog.html" class="hover:text-brandAccent transition">Pantalones</a></li>
+            <li><a href="catalog.html" class="hover:text-brandAccent transition">Accesorios</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div class="space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Legal</h3>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li><a href="index.html" class="hover:text-brandAccent transition">Términos y condiciones</a></li>
+            <li><a href="index.html" class="hover:text-brandAccent transition">Política de privacidad</a></li>
+            <li><a href="index.html#marca" class="hover:text-brandAccent transition">Sobre la marca</a></li>
+          </ul>
+        </div>
+
+        <!-- Contacto -->
+        <div class="space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Contacto</h3>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li>Rue Saint-Honoré 24, 75001 París</li>
+            <li>bonjour@maisonlumiere.fr</li>
+            <li>+33 1 42 68 55 00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-stone-200 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-700">
+        <p>© 2026 Maison Lumière · Paris. Todos los derechos reservados.</p>
+        <nav aria-label="Navegación pie de página" class="flex items-center gap-4">
+          <a href="index.html" class="hover:text-slate-900 transition">Inicio</a>
+          <a href="catalog.html" class="hover:text-slate-900 transition">Catálogo</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

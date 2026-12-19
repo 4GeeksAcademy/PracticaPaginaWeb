@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Maison Lumière</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandDark: '#0f172a',
+            brandAccent: '#d97706',
+            brandBg: '#fafaf9'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-brandBg text-slate-700 font-sans antialiased">
+
+  <!-- =========================================================
+       NAVBAR (Componente congelado)
+       ========================================================= -->
+  <header class="bg-brandBg border-b border-stone-200 sticky top-0 z-10">
+    <nav aria-label="Navigation principale" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" aria-label="Maison Lumière — Accueil" class="flex items-center gap-2 shrink-0">
+        <img src="Assets/maison-lumiere-logo.svg" alt="Maison Lumière" class="h-9 w-auto">
+        <span class="sr-only">Maison Lumière</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
+        <a href="index.html" class="hover:text-slate-900 transition">Inicio</a>
+        <a href="catalog.html" class="hover:text-slate-900 transition">Catálogo</a>
+        <a href="index.html#marca" class="hover:text-slate-900 transition">La Maison</a>
+      </div>
+
+      <form action="catalog.html" method="get" role="search" class="hidden sm:flex flex-1 max-w-xs items-center border border-stone-200 rounded-md bg-stone-50 px-3 py-1.5">
+        <label for="search-input" class="sr-only">Buscar prendas</label>
+        <input id="search-input" name="q" type="search" placeholder="Buscar prendas..." class="w-full bg-transparent text-sm text-slate-700 placeholder-slate-400 focus:outline-none">
+        <button type="submit" class="text-xs font-bold text-slate-900 hover:text-brandAccent transition ml-2">Buscar</button>
+      </form>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <details class="relative">
+          <summary class="list-none cursor-pointer border border-slate-900 text-slate-900 px-3 py-1.5 rounded-md text-sm font-medium hover:bg-stone-200 transition">Cuenta</summary>
+          <div class="absolute right-0 mt-2 w-48 bg-brandBg border border-stone-200 rounded-lg shadow-md p-3 text-sm space-y-2">
+            <p class="font-bold text-slate-900">Mi Cuenta</p>
+            <a href="cart.html" class="block text-slate-700 hover:text-brandAccent transition">Mis pedidos</a>
+            <a href="checkout.html" class="block text-slate-700 hover:text-brandAccent transition">Finalizar compra</a>
+          </div>
+        </details>
+
+        <a href="cart.html" class="bg-slate-900 text-white px-4 py-2 rounded-md hover:bg-slate-800 transition text-sm font-medium">
+          Panier (3)
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+
+    <!-- Título -->
+    <div class="mb-10 border-b border-stone-200 pb-6">
+      <h1 class="text-3xl sm:text-4xl font-bold text-slate-900">Finalizar compra</h1>
+      <p class="text-sm text-slate-700 mt-2">Completa los siguientes pasos para realizar tu pedido.</p>
+    </div>
+
+    <!-- Indicador de pasos -->
+    <ol class="flex items-center gap-2 sm:gap-4 mb-10 text-sm font-medium text-slate-700">
+      <li class="flex items-center gap-2">
+        <span class="bg-slate-900 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+        <span class="text-slate-900 font-bold">Datos</span>
+      </li>
+      <li class="flex-1 border-t border-stone-200"></li>
+      <li class="flex items-center gap-2">
+        <span class="bg-stone-200 text-slate-700 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+        <span>Envío</span>
+      </li>
+      <li class="flex-1 border-t border-stone-200"></li>
+      <li class="flex items-center gap-2">
+        <span class="bg-stone-200 text-slate-700 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+        <span>Pago</span>
+      </li>
+    </ol>
+
+    <!-- Formulario de checkout con <details> nativos -->
+    <form action="checkout.html" method="get" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Columna izquierda: pasos -->
+      <div class="lg:col-span-2 space-y-4">
+
+        <!-- Paso 1: Datos personales -->
+        <details name="checkout" class="bg-stone-50 border border-stone-200 rounded-lg p-4" open>
+          <summary class="list-none cursor-pointer font-bold text-slate-900 text-base flex items-center gap-3">
+            <span class="bg-slate-900 text-white rounded-full w-7 h-7 flex items-center justify-center text-xs font-bold shrink-0">1</span>
+            Datos personales
+          </summary>
+          <div class="mt-4 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="nombre" class="block text-sm font-medium text-slate-900 mb-1">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+              </div>
+              <div>
+                <label for="apellido" class="block text-sm font-medium text-slate-900 mb-1">Apellido</label>
+                <input type="text" id="apellido" name="apellido" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-900 mb-1">Correo electrónico</label>
+                <input type="email" id="email" name="email" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+              </div>
+              <div>
+                <label for="telefono" class="block text-sm font-medium text-slate-900 mb-1">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Paso 2: Dirección de envío -->
+        <details name="checkout" class="bg-stone-50 border border-stone-200 rounded-lg p-4">
+          <summary class="list-none cursor-pointer font-bold text-slate-900 text-base flex items-center gap-3">
+            <span class="bg-stone-200 text-slate-700 rounded-full w-7 h-7 flex items-center justify-center text-xs font-bold shrink-0">2</span>
+            Dirección de envío
+          </summary>
+          <div class="mt-4 space-y-4">
+            <div>
+              <label for="direccion" class="block text-sm font-medium text-slate-900 mb-1">Dirección</label>
+              <input type="text" id="direccion" name="direccion" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="codigo-postal" class="block text-sm font-medium text-slate-900 mb-1">Código postal</label>
+                <input type="text" id="codigo-postal" name="codigo-postal" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+              </div>
+              <div>
+                <label for="ciudad" class="block text-sm font-medium text-slate-900 mb-1">Ciudad</label>
+                <input type="text" id="ciudad" name="ciudad" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+              </div>
+              <div>
+                <label for="pais" class="block text-sm font-medium text-slate-900 mb-1">País</label>
+                <select id="pais" name="pais" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+                  <option value="">Seleccionar</option>
+                  <option value="ES">España</option>
+                  <option value="FR">Francia</option>
+                  <option value="PT">Portugal</option>
+                  <option value="IT">Italia</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="border-t border-stone-200 pt-4">
+              <legend class="font-bold text-slate-900 text-sm">Método de envío</legend>
+              <div class="flex flex-wrap gap-4 mt-2">
+                <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                  <input type="radio" name="envio" value="estandar" checked class="accent-slate-900">
+                  Estándar (3–5 días) — €5,90
+                </label>
+                <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                  <input type="radio" name="envio" value="express" class="accent-slate-900">
+                  Express (24 h) — €12,90
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </details>
+
+        <!-- Paso 3: Pago -->
+        <details name="checkout" class="bg-stone-50 border border-stone-200 rounded-lg p-4">
+          <summary class="list-none cursor-pointer font-bold text-slate-900 text-base flex items-center gap-3">
+            <span class="bg-stone-200 text-slate-700 rounded-full w-7 h-7 flex items-center justify-center text-xs font-bold shrink-0">3</span>
+            Pago
+          </summary>
+          <div class="mt-4 space-y-4">
+            <div>
+              <label for="titular" class="block text-sm font-medium text-slate-900 mb-1">Titular de la tarjeta</label>
+              <input type="text" id="titular" name="titular" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+            </div>
+            <div>
+              <label for="numero" class="block text-sm font-medium text-slate-900 mb-1">Número de tarjeta</label>
+              <input type="text" id="numero" name="numero" inputmode="numeric" pattern="[0-9]{13,19}" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="caducidad" class="block text-sm font-medium text-slate-900 mb-1">Fecha de caducidad</label>
+                <input type="text" id="caducidad" name="caducidad" placeholder="MM/AA" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+              </div>
+              <div>
+                <label for="cvc" class="block text-sm font-medium text-slate-900 mb-1">CVC</label>
+                <input type="text" id="cvc" name="cvc" inputmode="numeric" pattern="[0-9]{3,4}" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+
+      <!-- Columna derecha: Resumen lateral -->
+      <aside class="lg:col-span-1">
+        <div class="bg-stone-50 border border-stone-200 rounded-lg p-6 space-y-4 sticky top-24">
+          <h2 class="text-lg font-bold text-slate-900">Resumen del pedido</h2>
+
+          <div class="space-y-3 border-t border-stone-200 pt-4">
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-slate-700">Blazer Trocadéro × 1</span>
+              <span class="font-medium text-slate-900">€220</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-slate-700">Chaqueta Sorbonne × 1</span>
+              <span class="font-medium text-slate-900">€175</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-slate-700">Camisa Bastille × 1</span>
+              <span class="font-medium text-slate-900">€92</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 border-t border-stone-200 pt-4">
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-slate-700">Subtotal</span>
+              <span class="font-medium text-slate-900">€487</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-slate-700">Envío</span>
+              <span class="font-medium text-slate-900">€5,90</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-slate-700">Impuestos (21%)</span>
+              <span class="font-medium text-slate-900">€102,27</span>
+            </div>
+            <div class="border-t border-stone-200 pt-3 flex justify-between items-center">
+              <span class="font-bold text-slate-900">Total</span>
+              <span class="font-bold text-lg text-slate-900">€595,17</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-slate-900 text-white px-4 py-3 rounded-md hover:bg-slate-800 transition text-center font-medium">
+            Confirmar pedido
+          </button>
+
+          <p class="text-xs text-slate-700 text-center">
+            Pago seguro · Tus datos están protegidos
+          </p>
+        </div>
+      </aside>
+
+    </form>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER (Componente congelado)
+       ========================================================= -->
+  <footer class="border-t border-stone-200 bg-brandBg mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="space-y-3">
+          <a href="index.html" aria-label="Maison Lumière — Accueil" class="inline-block">
+            <img src="Assets/maison-lumiere-logo.svg" alt="Maison Lumière" class="h-8 w-auto">
+          </a>
+          <p class="font-bold text-slate-900 text-sm">Maison Lumière · Paris</p>
+          <p class="text-sm text-slate-700">Elegancia contemporánea y tejidos nobles desde París.</p>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Categorías</h3>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li><a href="catalog.html" class="hover:text-brandAccent transition">Calzado</a></li>
+            <li><a href="catalog.html" class="hover:text-brandAccent transition">Camisas</a></li>
+            <li><a href="catalog.html" class="hover:text-brandAccent transition">Pantalones</a></li>
+            <li><a href="catalog.html" class="hover:text-brandAccent transition">Accesorios</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Legal</h3>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li><a href="index.html" class="hover:text-brandAccent transition">Términos y condiciones</a></li>
+            <li><a href="index.html" class="hover:text-brandAccent transition">Política de privacidad</a></li>
+            <li><a href="index.html#marca" class="hover:text-brandAccent transition">Sobre la marca</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Contacto</h3>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li>Rue Saint-Honoré 24, 75001 París</li>
+            <li>bonjour@maisonlumiere.fr</li>
+            <li>+33 1 42 68 55 00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-stone-200 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-700">
+        <p>© 2026 Maison Lumière · Paris. Todos los derechos reservados.</p>
+        <nav aria-label="Navegación pie de página" class="flex items-center gap-4">
+          <a href="index.html" class="hover:text-slate-900 transition">Inicio</a>
+          <a href="catalog.html" class="hover:text-slate-900 transition">Catálogo</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

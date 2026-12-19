@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle — Maison Lumière</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandDark: '#0f172a',
+            brandAccent: '#d97706',
+            brandBg: '#fafaf9'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-brandBg text-slate-700 font-sans antialiased">
+
+  <!-- =========================================================
+       NAVBAR (Componente congelado - copiar en las 5 vistas)
+       ========================================================= -->
+  <header class="bg-brandBg border-b border-stone-200 sticky top-0 z-10">
+    <nav aria-label="Navigation principale" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="index.html" aria-label="Maison Lumière — Accueil" class="flex items-center gap-2 shrink-0">
+        <img src="Assets/maison-lumiere-logo.svg" alt="Maison Lumière" class="h-9 w-auto">
+        <span class="sr-only">Maison Lumière</span>
+      </a>
+
+      <!-- Enlaces principales -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
+        <a href="index.html" class="hover:text-slate-900 transition">Inicio</a>
+        <a href="catalog.html" class="hover:text-slate-900 transition">Catálogo</a>
+        <a href="index.html#marca" class="hover:text-slate-900 transition">La Maison</a>
+      </div>
+
+      <!-- Barra de búsqueda (HTML nativo) -->
+      <form action="catalog.html" method="get" role="search" class="hidden sm:flex flex-1 max-w-xs items-center border border-stone-200 rounded-md bg-stone-50 px-3 py-1.5">
+        <label for="search-input" class="sr-only">Buscar prendas</label>
+        <input
+          id="search-input"
+          name="q"
+          type="search"
+          placeholder="Buscar prendas..."
+          class="w-full bg-transparent text-sm text-slate-700 placeholder-slate-400 focus:outline-none"
+        >
+        <button type="submit" class="text-xs font-bold text-slate-900 hover:text-brandAccent transition ml-2">
+          Buscar
+        </button>
+      </form>
+
+      <!-- Cuenta de usuario (<details> nativo sin JS) y Panier -->
+      <div class="flex items-center gap-3 shrink-0">
+        <details class="relative">
+          <summary class="list-none cursor-pointer border border-slate-900 text-slate-900 px-3 py-1.5 rounded-md text-sm font-medium hover:bg-stone-200 transition">
+            Cuenta
+          </summary>
+          <div class="absolute right-0 mt-2 w-48 bg-brandBg border border-stone-200 rounded-lg shadow-md p-3 text-sm space-y-2">
+            <p class="font-bold text-slate-900">Mi Cuenta</p>
+            <a href="cart.html" class="block text-slate-700 hover:text-brandAccent transition">Mis pedidos</a>
+            <a href="checkout.html" class="block text-slate-700 hover:text-brandAccent transition">Finalizar compra</a>
+          </div>
+        </details>
+
+        <a href="cart.html" class="bg-slate-900 text-white px-4 py-2 rounded-md hover:bg-slate-800 transition text-sm font-medium">
+          Panier (3)
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         DETALLE DE PRODUCTO — 2 COLUMNAS EN DESKTOP
+         ========================================================= -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      <nav aria-label="Breadcrumb" class="text-sm text-slate-700 mb-6">
+        <a href="index.html" class="hover:text-slate-900 transition">Inicio</a>
+        <span class="mx-2">/</span>
+        <a href="catalog.html" class="hover:text-slate-900 transition">Catálogo</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-900 font-medium">Blazer Trocadéro</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <!-- Columna izquierda — Fotografía principal -->
+        <div class="rounded-lg overflow-hidden border border-stone-200 shadow-sm bg-stone-200">
+          <img
+            src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80"
+            alt="Blazer Trocadéro — Maison Lumière"
+            class="w-full h-full object-cover aspect-[3/4]"
+          >
+        </div>
+
+        <!-- Columna derecha — Información y acciones -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-widest text-brandAccent">
+              Vestes · Nouvelle
+            </p>
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+              Blazer Trocadéro
+            </h1>
+            <p class="text-sm text-slate-700">Ref. ML-301</p>
+            <p class="text-2xl font-bold text-slate-900 pt-2">€220</p>
+          </div>
+
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Blazer estructurado de corte contemporáneo, confeccionado en lana virgen peinada. 
+            Su silueta limpia y ligeramente entallada lo convierte en la pieza key para 
+            transitar del día a la noche con elegancia discreta.
+          </p>
+
+          <!-- Selección de talla -->
+          <form action="cart.html" method="get">
+            <fieldset class="border border-stone-200 rounded-lg p-4 bg-stone-50">
+              <legend class="font-bold text-slate-900 text-sm px-1">Seleccionar talla</legend>
+              <div class="flex flex-wrap gap-3 mt-3">
+                <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer border border-stone-200 rounded-md px-4 py-2 hover:bg-stone-200 transition has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:checked]:border-slate-900">
+                  <input type="radio" name="talla" value="xs" class="sr-only" required>
+                  XS
+                </label>
+                <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer border border-stone-200 rounded-md px-4 py-2 hover:bg-stone-200 transition has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:checked]:border-slate-900">
+                  <input type="radio" name="talla" value="s" class="sr-only">
+                  S
+                </label>
+                <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer border border-stone-200 rounded-md px-4 py-2 hover:bg-stone-200 transition has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:checked]:border-slate-900">
+                  <input type="radio" name="talla" value="m" class="sr-only" checked>
+                  M
+                </label>
+                <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer border border-stone-200 rounded-md px-4 py-2 hover:bg-stone-200 transition has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:checked]:border-slate-900">
+                  <input type="radio" name="talla" value="l" class="sr-only">
+                  L
+                </label>
+                <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer border border-stone-200 rounded-md px-4 py-2 hover:bg-stone-200 transition has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:checked]:border-slate-900">
+                  <input type="radio" name="talla" value="xl" class="sr-only">
+                  XL
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="mt-6">
+              <button type="submit" class="w-full sm:w-auto bg-slate-900 text-white px-8 py-3 rounded-md hover:bg-slate-800 transition text-sm font-medium">
+                Añadir al carrito
+              </button>
+            </div>
+          </form>
+
+          <div class="border-t border-stone-200 pt-6 flex flex-wrap gap-4 text-xs text-slate-700">
+            <span class="flex items-center gap-1">✔ Tejido natural</span>
+            <span class="flex items-center gap-1">✔ Corte contemporáneo</span>
+            <span class="flex items-center gap-1">✔ Hecho en París</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SECCIONES INFERIORES: Matériaux y Usages
+           ========================================================= -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-16 border-t border-stone-200 pt-10">
+
+        <!-- Matériaux -->
+        <section class="bg-stone-50 border border-stone-200 rounded-lg p-6 space-y-3">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="text-brandAccent">●</span> Matériaux
+          </h2>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li class="flex justify-between border-b border-stone-200 pb-1">
+              <span>Lana virgen peinada</span>
+              <span class="font-medium text-slate-900">98%</span>
+            </li>
+            <li class="flex justify-between border-b border-stone-200 pb-1">
+              <span>Elastano</span>
+              <span class="font-medium text-slate-900">2%</span>
+            </li>
+            <li class="flex justify-between border-b border-stone-200 pb-1">
+              <span>Forro — Seda natural</span>
+              <span class="font-medium text-slate-900">100%</span>
+            </li>
+          </ul>
+          <p class="text-xs text-slate-700 italic">
+            Tejido certificado OEKO-TEX®. Lavar en seco. No usar lejía.
+          </p>
+        </section>
+
+        <!-- Usages -->
+        <section class="bg-stone-50 border border-stone-200 rounded-lg p-6 space-y-3">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="text-brandAccent">●</span> Usages
+          </h2>
+          <ul class="space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2">
+              <span class="text-brandAccent shrink-0 mt-0.5">—</span>
+              <span><strong class="text-slate-900">Oficina y reuniones:</strong> Combínalo con una camisa de popelina y pantalón de pinzas para un look profesional impecable.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-brandAccent shrink-0 mt-0.5">—</span>
+              <span><strong class="text-slate-900">Cena elegante:</strong> Sobre un vestido monocromo o con un jersey de cuello alto y zapatos de vestir.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-brandAccent shrink-0 mt-0.5">—</span>
+              <span><strong class="text-slate-900">Viaje:</strong> Su corte estructurado pero ligero lo hace ideal para llevar como layering en cualquier temporada.</span>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER (Componente congelado)
+       ========================================================= -->
+  <footer class="border-t border-stone-200 bg-brandBg mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Marca -->
+        <div class="space-y-3">
+          <a href="index.html" aria-label="Maison Lumière — Accueil" class="inline-block">
+            <img src="Assets/maison-lumiere-logo.svg" alt="Maison Lumière" class="h-8 w-auto">
+          </a>
+          <p class="font-bold text-slate-900 text-sm">Maison Lumière · Paris</p>
+          <p class="text-sm text-slate-700">Elegancia contemporánea y tejidos nobles desde París.</p>
+        </div>
+
+        <!-- Categorías -->
+        <div class="space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Categorías</h3>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li><a href="catalog.html" class="hover:text-brandAccent transition">Calzado</a></li>
+            <li><a href="catalog.html" class="hover:text-brandAccent transition">Camisas</a></li>
+            <li><a href="catalog.html" class="hover:text-brandAccent transition">Pantalones</a></li>
+            <li><a href="catalog.html" class="hover:text-brandAccent transition">Accesorios</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div class="space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Legal</h3>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li><a href="index.html" class="hover:text-brandAccent transition">Términos y condiciones</a></li>
+            <li><a href="index.html" class="hover:text-brandAccent transition">Política de privacidad</a></li>
+            <li><a href="index.html#marca" class="hover:text-brandAccent transition">Sobre la marca</a></li>
+          </ul>
+        </div>
+
+        <!-- Contacto -->
+        <div class="space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Contacto</h3>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li>Rue Saint-Honoré 24, 75001 París</li>
+            <li>bonjour@maisonlumiere.fr</li>
+            <li>+33 1 42 68 55 00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-stone-200 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-700">
+        <p>© 2026 Maison Lumière · Paris. Todos los derechos reservados.</p>
+        <nav aria-label="Navegación pie de página" class="flex items-center gap-4">
+          <a href="index.html" class="hover:text-slate-900 transition">Inicio</a>
+          <a href="catalog.html" class="hover:text-slate-900 transition">Catálogo</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
