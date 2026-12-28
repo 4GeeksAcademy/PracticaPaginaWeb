@@ -87,7 +87,7 @@
     </ol>
 
     <!-- Formulario de checkout con <details> nativos -->
-    <form action="checkout.html" method="get" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <form action="checkout.html" method="get" novalidate class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
       <!-- Columna izquierda: pasos -->
       <div class="lg:col-span-2 space-y-4">
@@ -178,20 +178,20 @@
           <div class="mt-4 space-y-4">
             <div>
               <label for="titular" class="block text-sm font-medium text-slate-900 mb-1">Titular de la tarjeta</label>
-              <input type="text" id="titular" name="titular" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+              <input type="text" id="titular" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
             </div>
             <div>
               <label for="numero" class="block text-sm font-medium text-slate-900 mb-1">Número de tarjeta</label>
-              <input type="text" id="numero" name="numero" inputmode="numeric" pattern="[0-9]{13,19}" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+              <input type="text" id="numero" inputmode="numeric" pattern="[0-9]{13,19}" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="caducidad" class="block text-sm font-medium text-slate-900 mb-1">Fecha de caducidad</label>
-                <input type="text" id="caducidad" name="caducidad" placeholder="MM/AA" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+                <input type="text" id="caducidad" placeholder="MM/AA" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
               </div>
               <div>
                 <label for="cvc" class="block text-sm font-medium text-slate-900 mb-1">CVC</label>
-                <input type="text" id="cvc" name="cvc" inputmode="numeric" pattern="[0-9]{3,4}" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
+                <input type="text" id="cvc" inputmode="numeric" pattern="[0-9]{3,4}" required class="w-full border border-stone-200 rounded-md px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-slate-900">
               </div>
             </div>
           </div>
